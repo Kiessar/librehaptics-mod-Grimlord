@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-Grimlord",
+  "name": "Grimlord",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics UE4SS haptics for Grimlord (Steam appid 1910860, Unreal Engine). LhUE4SS Lua mod + bundled LhUe4ssBridge.exe speaking the LH Native ABI (UDP 127.0.0.1:19800 + SHM). 12 LHFX rules, 12 effect tags; generic engine hooks (TakeDamage/OnLanded/OnStartCrouch) on the first launch, game-specific hooks added from the game's own reflection dump after the discovery run.",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 1910860,
+      "steamFolderName": "GrimlordVR",
+      "executableNames": [
+        "Grimlord_Steam-Win64-Shipping.exe"
+      ],
+      "protonSupport": "unknown",
+      "installPathHints": [
+        "steamapps/common/GrimlordVR"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Grimlord/releases",
+      "modLoader": "ue4ss",
+      "note": "UE4SS Lua haptics mod LhUE4SS + bundled bin/LhUe4ssBridge.exe (LH Native ABI: 64-byte packets to UDP 127.0.0.1:19800 + Windows SHM ring, SendSetActiveGame(pc-Grimlord)). 12 LHFX rules, 12 effect tags. Installs under the game's GrimlordVR/Grimlord/Grimlord/Binaries/Win64/ue4ss/Mods/LhUE4SS (enabled.txt, no mods.txt edit). Requires UE4SS v4.0.0 in that folder (dwmapi.dll + ue4ss/; NOT bundled - it would overwrite the user's mods.txt); the first launch is a discovery run (generic engine hooks fire, reflection dump written), game-specific hooks follow from the game's own dump.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "GrimlordVR/Grimlord/Grimlord/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "pc-Grimlord-0.1.0-beta.zip",
+            "assetPattern": "pc-Grimlord-*.zip",
+            "targetPath": "GrimlordVR/Grimlord/Grimlord/Binaries/Win64",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Grimlord/releases/download/v0.1.0-beta/pc-Grimlord-0.1.0-beta.zip",
+            "sha256": "6b6c62c2c43f77354a7286fcfa0136bd0261d108874bc96ce387cf3ff090ce96",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "GrimlordVR/Grimlord/Grimlord/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ],
+        "deleteFolders": [
+          "GrimlordVR/Grimlord/Grimlord/Binaries/Win64/ue4ss/Mods/LhUE4SS"
+        ],
+        "preservePaths": []
+      }
+    }
+  }
+}
